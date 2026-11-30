@@ -1,0 +1,21 @@
+@startuml
+skinparam rectangle {
+  RoundCorner 10
+}
+
+rectangle "Студент" as S_Role
+rectangle "Викладач" as T_Role
+rectangle "Адміністратор" as A_Role
+
+rectangle "Вебсистема «TaskStudent»\n(управління завданнями та канбан-дошка)" as Sys #E3F2FD
+
+rectangle "Поштовий сервіс (SMTP)" as Mail
+rectangle "Сервіс GitHub" as Git
+
+S_Role --> Sys : перегляд завдань, рух карток,\nздача робіт
+T_Role --> Sys : створення завдань, перевірка,\nоцінювання, експорт оцінок
+A_Role --> Sys : керування користувачами,\nгрупами та предметами
+
+Sys --> Mail : надсилання нагадувань\nпро дедлайни
+Sys --> Git : перевірка посилань\nна репозиторії робіт
+@enduml
